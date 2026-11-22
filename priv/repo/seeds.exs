@@ -1,11 +1,12 @@
-# Script for populating the database. You can run it as:
+# Seeds the Showcase plugins. Idempotent. Run as:
 #
 #     mix run priv/repo/seeds.exs
-#
-# Inside the script, you can read and write to any of your
-# repositories directly:
-#
-#     ChimeraRuntime.Repo.insert!(%ChimeraRuntime.SomeSchema{})
-#
-# We recommend using the bang functions (`insert!`, `update!`
-# and so on) as they will fail if something goes wrong.
+
+case ChimeraRuntime.Seeds.Showcase.run() do
+  {:ok, results} ->
+    Enum.each(results, fn {name, outcome} -> IO.puts("#{name}: #{outcome}") end)
+
+  {:error, {name, reason}} ->
+    IO.puts(:stderr, "Seeding failed for #{name}: #{inspect(reason)}")
+    System.halt(1)
+end

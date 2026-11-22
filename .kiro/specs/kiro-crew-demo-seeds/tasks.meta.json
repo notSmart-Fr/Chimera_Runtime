@@ -1,0 +1,292 @@
+{
+  "pbtResults": {
+    "1.3 Write property test for seed idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1795195037025
+    },
+    "3.1 Write property test for the Adder plugin": {
+      "status": "passed",
+      "lastRunTimestamp": 1795321512297
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `lib/chimera_runtime/seeds/showcase.ex`": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175494498
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175502469
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194907107
+      }
+    ],
+    "1.2 Replace `priv/repo/seeds.exs` with the thin wrapper": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175495758
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194910408
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194981173
+      }
+    ],
+    "1.3 Write property test for seed idempotence": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175495904
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194987420
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321368503
+      }
+    ],
+    "1.4 Write unit tests for the seed module": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496061
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194987530
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321370059
+      }
+    ],
+    "2.1 Write Wasm fixture tests": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496140
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194987615
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321370444
+      }
+    ],
+    "3.1 Write property test for the Adder plugin": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496236
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194988049
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321370765
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321559615
+      }
+    ],
+    "3.2 Write Engine and saga example tests": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496328
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194988425
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321370641
+      }
+    ],
+    "4.1 Write LiveView test for seeded data": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496410
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321370900
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321560378
+      }
+    ],
+    "5.1 Create `.kiro/agents/the-conjurer.md`": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496485
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194911194
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194979457
+      }
+    ],
+    "5.2 Create `.kiro/agents/the-inquisitor.md`": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496614
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194911719
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194979802
+      }
+    ],
+    "5.3 Create `.kiro/agents/the-gravedigger.md`": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496675
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194912228
+      },
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795194980622
+      }
+    ],
+    "5.4 Write agent profile tests": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496743
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321371005
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321560878
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496810
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321564845
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321631068
+      }
+    ],
+    "7. Final verification": [
+      {
+        "executionId": "0138e2e9-0300-4f0e-840e-1c2c1cee4999",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795175496925
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321631428
+      },
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321815519
+      }
+    ],
+    "1. Implement the showcase seed": [
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321370269
+      }
+    ],
+    "2. Verify seeded Wasm binaries": [
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321370524
+      }
+    ],
+    "3. Verify seeded plugin behavior through the Engine and Publish_Saga": [
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321559855
+      }
+    ],
+    "4. Verify Control Room visibility": [
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321560585
+      }
+    ],
+    "5. Create the Kiro Crew agent profiles": [
+      {
+        "executionId": "1a47d97e-7642-489b-9099-709401015897",
+        "chatSessionId": "sess_0e0a467f-4a57-4acc-8a18-d727a99537e8",
+        "timestamp": 1795321561043
+      }
+    ]
+  }
+}
