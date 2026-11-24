@@ -43,6 +43,8 @@ defmodule ChimeraRuntimeWeb.Endpoint do
   plug Plug.RequestId
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
+  plug ChimeraRuntimeWeb.Plugs.ApiJsonBody
+
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],

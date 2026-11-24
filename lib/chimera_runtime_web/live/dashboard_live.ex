@@ -10,7 +10,9 @@ defmodule ChimeraRuntimeWeb.DashboardLive do
   are the run capacity guard (`ChimeraRuntime.RunGuard`) and the chaos gate
   (`ChimeraRuntime.Chaos.Gate`). They limit load. They give no access control. The page
   never shows `wasm_binary` or `source_code` and has no button that edits, destroys or
-  quarantines a plugin. To restrict access, add a plug to the `:control_room_access`
+  quarantines a plugin. The one write path is the Deploy button, which opens a panel that
+  compiles, stores and verifies WAT source typed in the current session (it never reads
+  stored source). To restrict access, add a plug to the `:control_room_access`
   pipeline in the router.
 
   ## Routing
@@ -31,8 +33,10 @@ defmodule ChimeraRuntimeWeb.DashboardLive do
   alias ChimeraRuntime.Sandbox
   alias ChimeraRuntime.Sandbox.EventPayload
   alias ChimeraRuntime.Sandbox.Plugin
+  alias ChimeraRuntime.Sandbox.WatSubmission
   alias ChimeraRuntime.Vitals
   alias ChimeraRuntimeWeb.ControlRoom.ArgsCodec
+  alias ChimeraRuntimeWeb.ControlRoom.DeployForm
   alias ChimeraRuntimeWeb.ControlRoom.Refresh
 
   @refresh_delay_ms 250
@@ -59,6 +63,9 @@ defmodule ChimeraRuntimeWeb.DashboardLive do
         :console_form,
         console_form(%{"plugin_id" => "", "function_name" => "", "args" => ""})
       )
+      |> assign(:deploy_open?, false)
+      |> assign(:deploy_form, deploy_form(DeployForm.defaults()))
+      |> assign(:deploy, :idle)
       |> assign(:console, :idle)
       |> assign(:chaos, :idle)
       |> assign(:chaos_lv, nil)
@@ -80,6 +87,7 @@ defmodule ChimeraRuntimeWeb.DashboardLive do
       <div class="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         <.demo_banner />
         <.registry_panel registry_query={@registry_query} />
+        <.deploy_panel form={@deploy_form} open?={@deploy_open?} state={@deploy} />
         <div class="grid gap-6 lg:grid-cols-2">
           <.console_panel form={@console_form} plugins={@active_plugins} state={@console} />
           <.vitals_panel
@@ -128,6 +136,47 @@ defmodule ChimeraRuntimeWeb.DashboardLive do
     end
   end
 
+  def handle_event("deploy_toggle", _params, socket),
+    do: {:noreply, update(socket, :deploy_open?, &(not &1))}
+
+  def handle_event("deploy_sample", _params, socket) do
+    params = DeployForm.apply_sample(socket.assigns.deploy_form.params)
+    {:noreply, assign(socket, :deploy_form, deploy_form(params))}
+  end
+
+  def handle_event("deploy_validate", params, socket) do
+    form_params = deploy_params(params)
+
+    errors =
+      if String.trim(form_params["args"]) == "", do: [], else: deploy_args_errors(form_params)
+
+    {:noreply, assign(socket, :deploy_form, deploy_form(form_params, errors))}
+  end
+
+  def handle_event("deploy_submit", _params, %{assigns: %{deploy: :running}} = socket),
+    do: {:noreply, socket}
+
+  def handle_event("deploy_submit", params, socket) do
+    form_params = deploy_params(params)
+
+    case DeployForm.validate(form_params) do
+      {:ok, submission} ->
+        socket =
+          socket
+          |> assign(:deploy_form, deploy_form(form_params))
+          |> assign(:deploy, :running)
+          |> start_async(:deploy, fn -> WatSubmission.run(submission) end)
+
+        {:noreply, socket}
+
+      {:error, errors} ->
+        {:noreply,
+         socket
+         |> assign(:deploy_form, deploy_form(form_params, field_errors(errors)))
+         |> assign(:deploy, :idle)}
+    end
+  end
+
   def handle_event("inject_chaos", _params, %{assigns: %{chaos: :running}} = socket),
     do: {:noreply, socket}
 
@@ -156,6 +205,48 @@ defmodule ChimeraRuntimeWeb.DashboardLive do
 
   def handle_async(:console_run, {:exit, reason}, socket) do
     {:noreply, assign(socket, :console, {:rejected, {:error, exit_message(reason)}})}
+  end
+
+  def handle_async(
+        :deploy,
+        {:ok,
+         %WatSubmission.Outcome{result: {:ok, %{plugin: plugin, verification: verification}}}},
+        socket
+      ) do
+    output = format_output(Map.get(verification, :output))
+    params = socket.assigns.deploy_form.params
+
+    socket =
+      socket
+      |> assign(:deploy, {:ok, %{name: plugin.name, output: output}})
+      |> assign(:deploy_form, deploy_form(params))
+      |> load_active_plugins()
+      |> schedule_refresh()
+
+    {:noreply, socket}
+  end
+
+  def handle_async(:deploy, {:ok, %WatSubmission.Outcome{result: {:error, failure}}}, socket) do
+    params = socket.assigns.deploy_form.params
+
+    errors =
+      case failure_field(failure) do
+        nil -> []
+        field -> [{field, {DeployForm.failure_message(failure), []}}]
+      end
+
+    {:noreply,
+     socket
+     |> assign(:deploy, {:error, DeployForm.failure_message(failure)})
+     |> assign(:deploy_form, deploy_form(params, errors))}
+  end
+
+  def handle_async(:deploy, {:ok, _unexpected}, socket) do
+    {:noreply, assign(socket, :deploy, {:error, "deploy failed: unexpected result"})}
+  end
+
+  def handle_async(:deploy, {:exit, reason}, socket) do
+    {:noreply, assign(socket, :deploy, {:error, exit_message(reason)})}
   end
 
   def handle_async(:chaos_run, {:ok, {:ran, result, wall_us}}, socket) do
@@ -357,6 +448,31 @@ defmodule ChimeraRuntimeWeb.DashboardLive do
   defp string_param(_), do: ""
 
   defp console_form(params, errors \\ []), do: to_form(params, as: :console, errors: errors)
+
+  # -- Deploy -----------------------------------------------------------------
+
+  @deploy_fields ~w(name wat function_name args timeout_ms)
+  @deploy_field_atoms [:name, :wat, :function_name, :args, :timeout_ms]
+
+  defp deploy_form(params, errors \\ []), do: to_form(params, as: :deploy, errors: errors)
+
+  defp deploy_params(%{"deploy" => %{} = params}), do: normalize_deploy(params)
+  defp deploy_params(%{} = params), do: normalize_deploy(params)
+
+  defp normalize_deploy(params),
+    do: Map.new(@deploy_fields, fn key -> {key, string_param(params[key])} end)
+
+  defp deploy_args_errors(%{"args" => text}) do
+    case ArgsCodec.parse(text) do
+      {:ok, _} -> []
+      {:error, reason} -> [args: {args_message(reason), []}]
+    end
+  end
+
+  defp field_errors(errors), do: Enum.map(errors, fn {field, msg} -> {field, {msg, []}} end)
+
+  defp failure_field(%{field: field}) when field in @deploy_field_atoms, do: field
+  defp failure_field(_), do: nil
 
   # -- Chaos ------------------------------------------------------------------
 

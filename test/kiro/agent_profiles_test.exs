@@ -3,7 +3,7 @@ defmodule Kiro.AgentProfilesTest do
 
   @agents_dir Path.expand("../../.kiro/agents", __DIR__)
   @expected_files ["the-conjurer.md", "the-gravedigger.md", "the-inquisitor.md"]
-  @mcp_tools ~w(list_plugins run_plugin inspect_execution_metrics quarantine_plugin)
+  @mcp_tools ~w(list_plugins run_plugin inspect_execution_metrics quarantine_plugin publish_plugin)
   @required_keys ~w(name description resources mcpServers)
   @required_headings ["Role", "Allowed Tools", "Procedure", "Output Format"]
   @mcp_url "http://localhost:4000/mcp"
@@ -75,7 +75,7 @@ defmodule Kiro.AgentProfilesTest do
         end
       end
 
-      test "only the four known MCP tools are mentioned", %{text: text} do
+      test "only the five known MCP tools are mentioned", %{text: text} do
         assert tool_like_mentions(text) -- @mcp_tools == []
       end
 
@@ -97,16 +97,28 @@ defmodule Kiro.AgentProfilesTest do
     end
   end
 
-  test "gravedigger declares all four MCP tools" do
+  test "gravedigger declares all five MCP tools" do
     {_, body} = parse(read!("the-gravedigger.md"))
     assert declared_tools(body) == Enum.sort(@mcp_tools)
   end
 
-  test "conjurer and inquisitor declare only list_plugins" do
-    for file <- ["the-conjurer.md", "the-inquisitor.md"] do
-      {_, body} = parse(read!(file))
-      assert declared_tools(body) == ["list_plugins"]
-    end
+  test "conjurer declares list_plugins and publish_plugin" do
+    {_, body} = parse(read!("the-conjurer.md"))
+    assert declared_tools(body) == ["list_plugins", "publish_plugin"]
+  end
+
+  test "inquisitor declares only list_plugins" do
+    {_, body} = parse(read!("the-inquisitor.md"))
+    assert declared_tools(body) == ["list_plugins"]
+  end
+
+  test "conjurer may publish only after APPROVED" do
+    conjurer = read!("the-conjurer.md")
+    assert conjurer =~ ~r/publish_plugin[^\n]*APPROVED|APPROVED[^\n]*publish_plugin/
+  end
+
+  test "gravedigger profile mentions publish_plugin" do
+    assert read!("the-gravedigger.md") =~ "publish_plugin"
   end
 
   test "prompt keyword checks" do

@@ -106,6 +106,31 @@ defmodule ChimeraRuntime.Sandbox.Plugin do
 
       run ChimeraRuntime.Sandbox.Plugin.Run
     end
+
+    action :publish_wat, :map do
+      description "Create a plugin from WAT source, compile, verify and activate it."
+
+      argument :name, :string,
+        allow_nil?: false,
+        constraints: [min_length: 1, max_length: 255, allow_empty?: false]
+
+      argument :wat, :string,
+        allow_nil?: false,
+        constraints: [trim?: false, allow_empty?: true]
+
+      argument :function_name, :string,
+        allow_nil?: false,
+        constraints: [min_length: 1, max_length: 255, allow_empty?: false]
+
+      argument :args, {:array, ChimeraRuntime.Sandbox.Types.WasmNumber},
+        allow_nil?: false,
+        default: [],
+        constraints: [min_length: 0, max_length: 64]
+
+      argument :timeout_ms, :integer, constraints: [min: 1, max: 600_000]
+
+      run ChimeraRuntime.Sandbox.Plugin.PublishWat
+    end
   end
 
   pub_sub do
@@ -144,6 +169,7 @@ defmodule ChimeraRuntime.Sandbox.Plugin do
 
     attribute :source_code, :string do
       public? true
+      constraints trim?: false, allow_empty?: true
     end
 
     attribute :wasm_binary, :binary do

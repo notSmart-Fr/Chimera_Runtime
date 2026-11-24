@@ -1,0 +1,746 @@
+{
+  "pbtResults": {
+    "1.2 Write property test for compilation output": {
+      "status": "passed",
+      "lastRunTimestamp": 1795410465132
+    },
+    "1.3 Write property test for compiler error text": {
+      "status": "passed",
+      "lastRunTimestamp": 1795410480753
+    },
+    "2.4 Write property test for oversize WAT": {
+      "status": "passed",
+      "lastRunTimestamp": 1795410609573
+    },
+    "2.3 Write property test for non-binary WAT": {
+      "status": "passed",
+      "lastRunTimestamp": 1795410609873
+    },
+    "2.5 Write property test for check ordering": {
+      "status": "passed",
+      "lastRunTimestamp": 1795410628135
+    },
+    "2.6 Write property test for the stored Plugin": {
+      "status": "failed",
+      "failingExample": "Generated {\"a\", \";; \\n(module (func (export \\\"a\\\") (result i32) (i32.const 0)))\\n\", [], :absent}: assert plugin.source_code == wat failed. Stored: \";; \\n(module ... (i32.const 0)))\" (trailing newline dropped)",
+      "lastRunTimestamp": 1795410635675
+    },
+    "2.7 Write property test for deterministic compilation": {
+      "status": "passed",
+      "lastRunTimestamp": 1795410640451
+    },
+    "2.8 Write property test for saga failure pass-through": {
+      "status": "passed",
+      "lastRunTimestamp": 1795410719154
+    },
+    "2.9 Write property test for publisher crashes": {
+      "status": "passed",
+      "lastRunTimestamp": 1795410724593
+    },
+    "2.10 Write property test for the multiply module": {
+      "status": "passed",
+      "lastRunTimestamp": 1795412524884
+    },
+    "5.6 Write property test for output encoding": {
+      "status": "passed",
+      "lastRunTimestamp": 1795420983768
+    },
+    "5.4 Write property test for run request parsing": {
+      "status": "passed",
+      "lastRunTimestamp": 1795420987326
+    },
+    "5.5 Write property test for failure classification": {
+      "status": "passed",
+      "lastRunTimestamp": 1795420994877
+    },
+    "4.3 Write property test for the MCP `wat` bound": {
+      "status": "passed",
+      "lastRunTimestamp": 1795421143723
+    },
+    "6.4 Write property test for the sample control": {
+      "status": "passed",
+      "lastRunTimestamp": 1795421151077
+    },
+    "4.4 Write property test for MCP result contents": {
+      "status": "passed",
+      "lastRunTimestamp": 1795421166387
+    },
+    "6.3 Write property test for form validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1795421175132
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `ChimeraRuntime.Sandbox.WatCompiler` in `lib/chimera_runtime/sandbox/wat_compiler.ex`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410082060
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410100527
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410412587
+      }
+    ],
+    "1.2 Write property test for compilation output": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410084099
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410417163
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410550094
+      }
+    ],
+    "1.3 Write property test for compiler error text": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410084737
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410417656
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410550518
+      }
+    ],
+    "1.4 Write unit tests for `WatCompiler`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410084972
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410418189
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410551028
+      }
+    ],
+    "2.1 Create `ChimeraRuntime.Sandbox.WatSubmission` and `Outcome` in `lib/chimera_runtime/sandbox/wat_submission.ex`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410085127
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410418981
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410552127
+      }
+    ],
+    "2.2 Create `ChimeraRuntime.Sandbox.WatSubmission.Failure` in `lib/chimera_runtime/sandbox/wat_submission/failure.ex`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410085298
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410419870
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410552662
+      }
+    ],
+    "2.3 Write property test for non-binary WAT": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410085427
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410559178
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410657216
+      }
+    ],
+    "2.4 Write property test for oversize WAT": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410085565
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410559385
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410657553
+      }
+    ],
+    "2.5 Write property test for check ordering": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410085828
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410559571
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410657878
+      }
+    ],
+    "2.6 Write property test for the stored Plugin": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410085985
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410559754
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420783981
+      }
+    ],
+    "2.7 Write property test for deterministic compilation": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410086157
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410559985
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410658121
+      }
+    ],
+    "2.8 Write property test for saga failure pass-through": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410086313
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410667777
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795412538569
+      }
+    ],
+    "2.9 Write property test for publisher crashes": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410086449
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410668024
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795412538828
+      }
+    ],
+    "2.10 Write property test for the multiply module": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410086589
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410668215
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795412538992
+      }
+    ],
+    "2.11 Write unit and integration tests for `WatSubmission` with the real saga": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410086786
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795412546515
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420784752
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410086974
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420787966
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420868302
+      }
+    ],
+    "4.1 Create the `publish_wat` action implementation `ChimeraRuntime.Sandbox.Plugin.PublishWat` beside `plugin/run.ex`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410087152
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420873215
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420939225
+      }
+    ],
+    "4.2 Register the action, tool, and code interface": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410087320
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420948534
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421041872
+      }
+    ],
+    "4.3 Write property test for the MCP `wat` bound": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410087520
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421099096
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421205967
+      }
+    ],
+    "4.4 Write property test for MCP result contents": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410087675
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421099593
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421206811
+      }
+    ],
+    "4.5 Write `publish_plugin` tests through `/mcp`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410087831
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421214094
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421330837
+      }
+    ],
+    "5.1 Create the pure helpers `ChimeraRuntimeWeb.Api.RunRequest`, `ChimeraRuntimeWeb.Api.RunFailure`, and `ChimeraRuntimeWeb.Api.RunOutput`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410087990
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420874274
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420939356
+      }
+    ],
+    "5.2 Create `ChimeraRuntimeWeb.Plugs.ApiJsonBody` plug and place it before `Plug.Parsers`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410088166
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420875059
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420939701
+      }
+    ],
+    "5.3 Create `ChimeraRuntimeWeb.PluginRunController` and the router entry": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410088314
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421098292
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421207327
+      }
+    ],
+    "5.4 Write property test for run request parsing": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410088632
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420948621
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421042457
+      }
+    ],
+    "5.5 Write property test for failure classification": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410088803
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420948716
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421043226
+      }
+    ],
+    "5.6 Write property test for output encoding": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410088988
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420949024
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421043742
+      }
+    ],
+    "5.7 Write Run API tests with `ConnCase`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410089173
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421214406
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421330064
+      }
+    ],
+    "6.1 Create `ChimeraRuntimeWeb.ControlRoom.DeployForm` in `lib/chimera_runtime_web/control_room/deploy_form.ex`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410089493
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420875860
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420940522
+      }
+    ],
+    "6.2 Add the `deploy_panel/1` component and the `DashboardLive` wiring": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410089636
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420949557
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421044546
+      }
+    ],
+    "6.3 Write property test for form validation": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410089804
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421100396
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421208112
+      }
+    ],
+    "6.4 Write property test for the sample control": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410090046
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421100843
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421208710
+      }
+    ],
+    "6.5 Write LiveView tests for the Deploy panel": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410090259
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421214235
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421331639
+      }
+    ],
+    "7.1 Edit `.kiro/agents/the-conjurer.md` and `.kiro/agents/the-gravedigger.md`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410090490
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420876414
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420941141
+      }
+    ],
+    "7.2 Update `test/kiro/agent_profiles_test.exs`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410090683
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421055662
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421093678
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410090840
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421332036
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421387048
+      }
+    ],
+    "9. Final task: run `mix precommit`": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410091004
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421387652
+      },
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421443667
+      }
+    ],
+    "1. Implement the WAT compiler wrapper": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795410551175
+      }
+    ],
+    "2. Implement the WAT submission pipeline": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795420784803
+      }
+    ],
+    "7. Update agent profiles and their test": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421093760
+      }
+    ],
+    "5. Add the JSON run endpoint": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421330184
+      }
+    ],
+    "4. Add the MCP `publish_plugin` tool": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421330928
+      }
+    ],
+    "6. Add the Control Room Deploy panel": [
+      {
+        "executionId": "d197def3-c172-4445-b31f-e3f5a7cc736f",
+        "chatSessionId": "sess_c541faf7-ec64-4a25-9f77-c0831118d7ee",
+        "timestamp": 1795421331738
+      }
+    ]
+  }
+}

@@ -32,6 +32,12 @@ defmodule ChimeraRuntime.Sandbox do
       annotations: [read_only_hint: false, open_world_hint: false]
     )
 
+    tool(:publish_plugin, ChimeraRuntime.Sandbox.Plugin, :publish_wat,
+      description:
+        "Create a plugin from WAT source, compile, verify by running it, and activate it.",
+      annotations: [read_only_hint: false, open_world_hint: false]
+    )
+
     tool(:quarantine_plugin, ChimeraRuntime.Sandbox.Plugin, :quarantine,
       description: "Quarantine a plugin so it can no longer run.",
       annotations: [destructive_hint: true]
@@ -42,6 +48,7 @@ defmodule ChimeraRuntime.Sandbox do
     resource ChimeraRuntime.Sandbox.Plugin do
       define :create_plugin, action: :create
       define :get_plugin, action: :read, get_by: [:id]
+      define :get_plugin_by_name, action: :read, get_by: [:name]
       define :compile_plugin, action: :compile
       define :activate_plugin, action: :activate
       define :quarantine_plugin, action: :quarantine

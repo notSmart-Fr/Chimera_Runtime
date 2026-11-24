@@ -114,13 +114,19 @@ defmodule ChimeraRuntimeWeb.McpTest do
       assert %{"result" => %{"serverInfo" => _, "capabilities" => %{"tools" => _}}} = resp
     end
 
-    test "tools/list returns exactly the four tools with no Wasm or source in schemas", %{
+    test "tools/list returns exactly the five tools with no Wasm or source in schemas", %{
       conn: conn
     } do
       %{"result" => %{"tools" => tools}} = rpc(conn, "tools/list", %{})
 
       assert tools |> Enum.map(& &1["name"]) |> Enum.sort() ==
-               ["inspect_execution_metrics", "list_plugins", "quarantine_plugin", "run_plugin"]
+               [
+                 "inspect_execution_metrics",
+                 "list_plugins",
+                 "publish_plugin",
+                 "quarantine_plugin",
+                 "run_plugin"
+               ]
 
       encoded = Jason.encode!(tools)
       refute encoded =~ "wasm_binary"

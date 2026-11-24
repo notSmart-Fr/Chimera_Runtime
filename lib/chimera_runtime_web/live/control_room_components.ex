@@ -92,6 +92,149 @@ defmodule ChimeraRuntimeWeb.ControlRoomComponents do
     """
   end
 
+  @doc """
+  Deploy panel: a collapsible form that submits WAT source for compile, store and verify.
+
+  `:state` is `:idle`, `:running`, `{:ok, %{name: String.t(), output: String.t()}}` or
+  `{:error, message}`. While closed, only the header and the toggle are rendered. The
+  entered values live in the form held by `DashboardLive`.
+  """
+  attr :form, Phoenix.HTML.Form, required: true
+  attr :open?, :boolean, default: false
+  attr :state, :any, default: :idle
+
+  def deploy_panel(assigns) do
+    assigns = assign(assigns, :running?, assigns.state == :running)
+
+    ~H"""
+    <section
+      id="deploy-panel"
+      class="card bg-base-100 border border-base-300 shadow-sm"
+      aria-labelledby="deploy-title"
+    >
+      <div class="card-body gap-4">
+        <div class="flex items-center justify-between gap-3">
+          <h2 id="deploy-title" class="card-title flex items-center gap-2">
+            <.icon name="hero-rocket-launch" class="size-5 text-primary" /> Deploy New Plugin
+          </h2>
+          <button
+            type="button"
+            id="deploy-toggle"
+            class="btn btn-outline btn-sm transition-colors"
+            phx-click="deploy_toggle"
+            aria-expanded={to_string(@open?)}
+            aria-controls="deploy-form"
+          >
+            <.icon
+              name={if @open?, do: "hero-chevron-up", else: "hero-chevron-down"}
+              class="size-4"
+            />
+            {if @open?, do: "Close", else: "Deploy"}
+          </button>
+        </div>
+
+        <.form
+          :if={@open?}
+          for={@form}
+          id="deploy-form"
+          phx-change="deploy_validate"
+          phx-submit="deploy_submit"
+        >
+          <.input
+            field={@form[:name]}
+            type="text"
+            label="Plugin name"
+            placeholder="multiplier"
+            autocomplete="off"
+          />
+          <.input
+            field={@form[:wat]}
+            type="textarea"
+            label="WAT source"
+            placeholder="(module ...)"
+            rows="10"
+            spellcheck="false"
+            class="w-full textarea font-mono text-sm"
+          />
+          <.input
+            field={@form[:function_name]}
+            type="text"
+            label="Verification function"
+            placeholder="multiply"
+            autocomplete="off"
+          />
+          <.input
+            field={@form[:args]}
+            type="textarea"
+            label="Verification arguments (JSON array of numbers)"
+            placeholder="[6, 7]"
+            rows="2"
+          />
+          <.input
+            field={@form[:timeout_ms]}
+            type="text"
+            label="Timeout (ms, 1 to 600000)"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              id="deploy-submit"
+              class="btn btn-primary"
+              disabled={@running?}
+            >
+              <.icon name="hero-rocket-launch" class="size-4" /> Deploy
+            </button>
+            <button
+              type="button"
+              id="deploy-sample"
+              class="btn btn-ghost"
+              phx-click="deploy_sample"
+            >
+              <.icon name="hero-document-text" class="size-4" /> Load sample
+            </button>
+            <span :if={@running?} id="deploy-running" class="flex items-center gap-2 text-sm">
+              <span class="loading loading-spinner loading-sm"></span> Compiling and verifying
+            </span>
+          </div>
+        </.form>
+
+        <.deploy_result :if={@open?} state={@state} />
+      </div>
+    </section>
+    """
+  end
+
+  attr :state, :any, required: true
+
+  defp deploy_result(%{state: {:ok, result}} = assigns) do
+    assigns = assign(assigns, :result, result)
+
+    ~H"""
+    <div id="deploy-result" role="status" class="alert alert-success alert-soft">
+      <.icon name="hero-check-circle" class="size-5 shrink-0" />
+      <span class="break-words">
+        Deployed {truncate(@result.name)}. Verification output: {truncate(@result.output)}
+      </span>
+    </div>
+    """
+  end
+
+  defp deploy_result(%{state: {:error, message}} = assigns) do
+    assigns = assign(assigns, :message, message)
+
+    ~H"""
+    <div id="deploy-result" role="alert" class="alert alert-error alert-soft">
+      <.icon name="hero-no-symbol" class="size-5 shrink-0" />
+      <span class="break-words">{truncate(@message)}</span>
+    </div>
+    """
+  end
+
+  defp deploy_result(assigns), do: ~H""
+
   @doc "Console panel: plugin selector, function name, JSON args, Run button and result."
   attr :form, Phoenix.HTML.Form, required: true
 

@@ -28,6 +28,18 @@ defmodule ChimeraRuntimeWeb.Router do
     plug ChimeraRuntimeWeb.Plugs.McpLimits
   end
 
+  # Run API pipeline: McpGuard only. No `accepts` (would answer non-JSON
+  # Accept headers with a non-JSON 406) and no McpLimits.
+  pipeline :plugin_run_api do
+    plug ChimeraRuntimeWeb.Plugs.McpGuard
+  end
+
+  scope "/api", ChimeraRuntimeWeb do
+    pipe_through :plugin_run_api
+
+    post "/plugins/:name/run", PluginRunController, :run
+  end
+
   scope "/" do
     pipe_through :mcp
 
@@ -35,7 +47,13 @@ defmodule ChimeraRuntimeWeb.Router do
     # config-read list. An external capture is escapable and reads the same
     # `:mcp` `allowed_origins` config as McpGuard at run time.
     forward "/mcp", AshAi.Mcp.Router,
-      tools: [:list_plugins, :inspect_execution_metrics, :run_plugin, :quarantine_plugin],
+      tools: [
+        :list_plugins,
+        :inspect_execution_metrics,
+        :run_plugin,
+        :publish_plugin,
+        :quarantine_plugin
+      ],
       otp_app: :chimera_runtime,
       allowed_origins: &ChimeraRuntimeWeb.Plugs.McpGuard.origin_allowed?/1
   end
