@@ -2,6 +2,6 @@ defmodule ChimeraRuntimeWeb.PageController do
   use ChimeraRuntimeWeb, :controller
 
   def home(conn, _params) do
-    render(conn, :home)
+    redirect(conn, to: ~p"/control-room")
   end
 end
