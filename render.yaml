@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: chimera-runtime
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: PHX_SERVER
+        value: "true"
+      - key: DATABASE_PATH
+        value: /tmp/chimera_runtime_prod.db
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: CHIMERA_MCP_TOKEN
+        generateValue: true
+      # Set this to your Render hostname, e.g. chimera-runtime.onrender.com
+      - key: PHX_HOST
+        sync: false
