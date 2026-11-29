@@ -39,3 +39,6 @@ npm-debug.log
 *.db
 *.db-*
 
+
+# Local Kiro MCP config holds the live CHIMERA_MCP_TOKEN. Never commit it.
+/.kiro/settings/mcp.json
